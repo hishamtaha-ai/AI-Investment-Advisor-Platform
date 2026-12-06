@@ -8,11 +8,11 @@
 
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexus_mobile/main.dart';
+import 'package:nazra_mobile/main.dart';
 
 void main() {
-  testWidgets('NEXUS displays welcome text', (tester) async {
-    await tester.pumpWidget(const NexusApp());
+  testWidgets('NAZRA displays welcome text', (tester) async {
+    await tester.pumpWidget(const NazraApp());
 
     expect(find.text('Welcome back'), findsOneWidget);
   });
