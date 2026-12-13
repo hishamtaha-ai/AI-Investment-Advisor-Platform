@@ -1,15 +1,11 @@
-// Split from main.dart (NEXUS mobile app).
-// Portfolio screen — Week 12. Built by Kotyy on 2026-12-06 from the
-// final design (NEXUS_Mobile_App_FINAL.html) and nexus-screens-explained.md.
-// Theme file is nazra_colors.dart / NazraColors (Maria renamed it).
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/nazra_colors.dart';
 import 'home_screen.dart';
-import '../settings/settings_hub_screen.dart';
+import 'profile_screen.dart';
+import 'explore_screen.dart';
 
-// Local design tokens (not in NazraColors yet): light teal tint, success
-// green + its light bg, error red + its light bg.
 const _mint = Color(0xFFE6F4F1);
 const _green = Color(0xFF2E7D5B);
 const _greenLight = Color(0xFFEAF5EE);
@@ -28,7 +24,6 @@ class PortfolioScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Top bar: NAZRA wordmark, centered.
               SizedBox(
                 height: 44,
                 child: Center(
@@ -115,6 +110,7 @@ class PortfolioScreen extends StatelessWidget {
                 value: '101,040',
                 change: '+1.8%',
                 up: true,
+                onTap: () {},
               ),
               _holdingRow(
                 ticker: 'ETEL',
@@ -122,13 +118,15 @@ class PortfolioScreen extends StatelessWidget {
                 value: '109,650',
                 change: '−0.6%',
                 up: false,
+                onTap: () {},
               ),
               _holdingRow(
-                ticker: 'FWRY',
-                shares: '8,000 shares',
-                value: '72,960',
-                change: '+2.4%',
+                ticker: 'SWDY',
+                shares: '1,500 shares',
+                value: '111,900',
+                change: '+2.9%',
                 up: true,
+                onTap: () {},
                 last: true,
               ),
               const SizedBox(height: 20),
@@ -189,25 +187,33 @@ class PortfolioScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
 
-              // View analytics link -> Portfolio Analytics screen (Week 12).
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Text(
-                    'View analytics',
-                    style: GoogleFonts.instrumentSans(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
+              // View analytics link (Portfolio Analytics screen postponed).
+              GestureDetector(
+                onTap: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                        content: Text('Portfolio Analytics coming soon')),
+                  );
+                },
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Text(
+                      'View analytics',
+                      style: GoogleFonts.instrumentSans(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: NazraColors.teal,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    const Icon(
+                      Icons.arrow_forward,
+                      size: 16,
                       color: NazraColors.teal,
                     ),
-                  ),
-                  const SizedBox(width: 4),
-                  const Icon(
-                    Icons.arrow_forward,
-                    size: 16,
-                    color: NazraColors.teal,
-                  ),
-                ],
+                  ],
+                ),
               ),
             ],
           ),
@@ -228,10 +234,15 @@ class PortfolioScreen extends StatelessWidget {
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(
-                  builder: (_) => const SettingsHubScreen()),
+                  builder: (_) => const ProfileScreen()),
+            );
+          } else if (index == 2) {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (_) => const ExploreScreen()),
             );
           }
-          // TODO: Explore (index 2) and AI (index 3) — screens not built yet.
+          // TODO: AI (index 3) — screen not built yet.
         },
         type: BottomNavigationBarType.fixed,
         selectedItemColor: NazraColors.teal,
@@ -242,8 +253,8 @@ class PortfolioScreen extends StatelessWidget {
           BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: 'Home'),
           BottomNavigationBarItem(
               icon: Icon(Icons.pie_chart_outline), label: 'Portfolio'),
-          BottomNavigationBarItem(icon: Icon(Icons.explore_outlined), label: 'Explore'),
-          BottomNavigationBarItem(icon: Icon(Icons.auto_awesome_outlined), label: 'AI'),
+          BottomNavigationBarItem(icon: Icon(Icons.search_outlined), label: 'Explore'),
+          BottomNavigationBarItem(icon: Icon(Icons.smart_toy_outlined), label: 'AI'),
           BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: 'Profile'),
         ],
       ),
@@ -274,6 +285,7 @@ class PortfolioScreen extends StatelessWidget {
     );
   }
 
+
   // Section label row: small muted title + divider line.
   static Widget _sectionLabel(String title) {
     return Row(
@@ -302,9 +314,12 @@ class PortfolioScreen extends StatelessWidget {
     required String value,
     required String change,
     required bool up,
+    required VoidCallback onTap,
     bool last = false,
   }) {
-    return Container(
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
       height: 56,
       decoration: BoxDecoration(
         border: last
@@ -352,6 +367,7 @@ class PortfolioScreen extends StatelessWidget {
             ],
           ),
         ],
+      ),
       ),
     );
   }

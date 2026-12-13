@@ -1,8 +1,4 @@
-// Split from main.dart (NEXUS mobile app).
-// Profile screen — Week 12 (built by Kotyy on 2026-12-06 from the final
-// design). The Profile tab opens this screen. Editing the picture and the
-// name happens in the Settings Hub top card, not here.
-// Theme file is nazra_colors.dart / NazraColors (Maria renamed it).
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/nazra_colors.dart';
@@ -12,6 +8,7 @@ import '../settings/settings_notifications_screen.dart';
 import '../auth/login_screen.dart';
 import 'home_screen.dart';
 import 'portfolio_screen.dart';
+import 'explore_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -75,7 +72,7 @@ class ProfileScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Cairo · Africa/Cairo',
+                      'a.vance@bridgewater.com',
                       style: GoogleFonts.instrumentSans(
                         fontSize: 14,
                         color: NazraColors.gray,
@@ -153,7 +150,6 @@ class ProfileScreen extends StatelessWidget {
                   );
                 },
               ),
-              // Help row (Help screen comes in Week 14).
               SettingsRow(
                 icon: Icons.help_outline,
                 title: 'Help',
@@ -184,8 +180,6 @@ class ProfileScreen extends StatelessWidget {
           ),
         ),
       ),
-      // Bottom navigation: Profile is active. Tapping a tab opens its
-      // screen (pushReplacement so the back button does not stack tabs).
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: 4,
         onTap: (index) {
@@ -200,8 +194,12 @@ class ProfileScreen extends StatelessWidget {
               context,
               MaterialPageRoute(builder: (_) => const PortfolioScreen()),
             );
+          } else if (index == 2) {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (_) => const ExploreScreen()),
+            );
           }
-          // TODO: Explore (index 2) and AI (index 3) — screens not built yet.
         },
         type: BottomNavigationBarType.fixed,
         selectedItemColor: NazraColors.teal,

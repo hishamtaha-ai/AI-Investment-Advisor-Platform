@@ -1,4 +1,4 @@
-// Split from main.dart (NAZRA mobile app).
+// Split from main.dart (NEXUS mobile app).
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/nazra_colors.dart';
@@ -9,12 +9,14 @@ import '../../widgets/settings_search_field.dart';
 import 'settings_preferences_screen.dart';
 import 'settings_region_screen.dart';
 import 'settings_appearance_screen.dart';
+import 'settings_notifications_screen.dart';
 import 'settings_security_screen.dart';
 import 'settings_active_sessions_screen.dart';
 import 'settings_activity_screen.dart';
 import '../main/home_screen.dart';
 import '../main/portfolio_screen.dart';
 import '../main/profile_screen.dart';
+import '../main/explore_screen.dart';
 
 class SettingsHubScreen extends StatefulWidget {
   const SettingsHubScreen({super.key});
@@ -383,8 +385,13 @@ SettingsSearchField(
               context,
               MaterialPageRoute(builder: (_) => const ProfileScreen()),
             );
+          } else if (index == 2) {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (_) => const ExploreScreen()),
+            );
           }
-          // TODO: Explore (index 2) and AI (index 3) — screens not built yet.
+          // TODO: AI (index 3) — screen not built yet.
         },
         type: BottomNavigationBarType.fixed,
         selectedItemColor: NazraColors.teal,

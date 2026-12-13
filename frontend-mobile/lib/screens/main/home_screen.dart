@@ -1,15 +1,10 @@
-// Split from main.dart (NEXUS mobile app).
-// Home screen — Week 12. Reviewed and fixed by Kotyy on 2026-12-06:
-// the AI draft nested the Market summary inside the AI card, the Favorite
-// companies inside the News card, and the Upcoming events row inside the
-// FWRY row, and had the wrong CBE date. All fixed below.
-// Theme file is nazra_colors.dart / NazraColors (Maria renamed it).
-// Maria removed the search field on 2026-12-06 (it ran fine).
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../theme/nazra_colors.dart';
 import 'portfolio_screen.dart';
 import 'profile_screen.dart';
+import 'explore_screen.dart';
 
 // Local design tokens (not in NazraColors yet): light teal tint + success green.
 const _mint = Color(0xFFE6F4F1);
@@ -29,7 +24,7 @@ class HomeScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Top bar: NEXUS wordmark, centered.
+              // Top bar: NAZRA wordmark, centered.
               SizedBox(
                 height: 44,
                 child: Center(
@@ -253,10 +248,10 @@ class HomeScreen extends StatelessWidget {
                 onTap: () {},
               ),
               _companyRow(
-                ticker: 'FWRY',
-                name: 'Fawry',
-                price: '9.12',
-                change: '+2.4%',
+                ticker: 'SWDY',
+                name: 'El Sewedy Electric',
+                price: '74.60',
+                change: '+2.9%',
                 onTap: () {},
                 last: true,
               ),
@@ -332,8 +327,13 @@ class HomeScreen extends StatelessWidget {
               MaterialPageRoute(
                   builder: (_) => const ProfileScreen()),
             );
+          } else if (index == 2) {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (_) => const ExploreScreen()),
+            );
           }
-          // TODO: Explore (index 2) and AI (index 3) — screens not built yet.
+          // TODO: AI (index 3) — screen not built yet.
         },
         type: BottomNavigationBarType.fixed,
         selectedItemColor: NazraColors.teal,
